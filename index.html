@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adding Numbers with Subtraction Equations Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Addition with Subtraction Equation Generator</h2>
+
+    <label for="input-number">Input Number:</label>
+    <input type="text" id="input-number" placeholder="Enter a number">
+
+    <label for="dropdown-number">Select Number:</label>
+    <select id="dropdown-number">
+      <option value="700">700</option>
+      <option value="4200">4,200</option>
+    </select>
+
+    <label for="subtract-number">Subtract From Selected Number:</label>
+    <input type="text" id="subtract-number" placeholder="Enter a number to subtract">
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function numberWithCommas(x) {
+      return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    function generateEquation() {
+      const inputValue = document.getElementById('input-number').value.replace(/,/g, "");
+      const dropdownValue = document.getElementById('dropdown-number').value.replace(/,/g, "");
+      const subtractValue = document.getElementById('subtract-number').value.replace(/,/g, "");
+
+      if (!inputValue || !dropdownValue || !subtractValue || isNaN(inputValue) || isNaN(dropdownValue) || isNaN(subtractValue)) {
+        document.getElementById('result').innerText = "Please enter valid numbers.";
+        return;
+      }
+
+      const inputNum = BigInt(inputValue);
+      const dropdownNum = BigInt(dropdownValue);
+      const subtractNum = BigInt(subtractValue);
+
+      const result = inputNum + (dropdownNum - subtractNum);
+      const equation = `${numberWithCommas(result.toString())} - (${numberWithCommas(dropdownNum.toString())} - ${numberWithCommas(subtractNum.toString())})`;
+
+      document.getElementById('result').innerText = equation;
+    }
+
+    // Event listeners
+    document.getElementById('input-number').addEventListener('input', generateEquation);
+    document.getElementById('dropdown-number').addEventListener('input', generateEquation);
+    document.getElementById('subtract-number').addEventListener('input', generateEquation);
+  </script>
+</body>
+</html>
